@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIA 6065/6505 · Mock Exam Practice (Financing Sustainability)</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --panel: #ffffff;
+      --line: #cbd5e1;
+      --txt: #1e293b;
+      --dim: #64748b;
+      --ok: #059669;
+      --bad: #dc2626;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --btn: #0369a1;
+      --zh-muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, Georgia, serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    header {
+      padding: 1rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
+      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.35rem; color: #0f172a; }
+    .hint { font-size: 0.85rem; color: var(--dim); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--btn);
+      color: #fff;
+    }
+    button.secondary { background: #64748b; }
+    button.ghost {
+      background: var(--panel);
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    button.ghost.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .badge {
+      font-size: 0.8rem;
+      color: var(--dim);
+      margin-left: auto;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .q-type {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .q-text { font-size: 1.02rem; margin-bottom: 1rem; }
+    .zh-block {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: var(--zh-muted);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    body.zh-on .zh-block { display: block; }
+    .options { display: flex; flex-direction: column; gap: 0.5rem; }
+    .opt-wrap { display: flex; flex-direction: column; gap: 0.25rem; }
+    .opt {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--txt);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--accent); background: #fafafa; }
+    .opt:disabled { cursor: default; }
+    .opt.correct { border-color: var(--ok); background: #ecfdf5; }
+    .opt.wrongPick { border-color: var(--bad); background: #fef2f2; }
+    .opt-zh {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--dim);
+      padding: 0 0.25rem 0.35rem 1.1rem;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body.zh-on .opt-zh { display: block; }
+    .feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { border-color: #6ee7b7; background: #ecfdf5; }
+    .feedback.bad { border-color: #fca5a5; background: #fef2f2; }
+    .feedback h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+    .feedback .exp-zh {
+      display: none;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--line);
+      color: var(--zh-muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body.zh-on .feedback .exp-zh { display: block; }
+    .short-area { margin-top: 0.5rem; }
+    textarea {
+      width: 100%;
+      min-height: 5rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--txt);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .reveal-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px dashed var(--line);
+      font-size: 0.9rem;
+      color: var(--txt);
+    }
+    .reveal-box.visible {
+      display: block;
+      max-height: min(70vh, 32rem);
+      overflow-y: auto;
+    }
+    .reveal-zh {
+      display: none;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--line);
+      color: var(--zh-muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body.zh-on .reveal-box.visible .reveal-zh { display: block; }
+    .summary {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .summary h2 { margin: 0 0 0.5rem; }
+    .progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 1rem; }
+    .progress i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Mock practice · PIA 6065/6505 (Financing Sustainability)</h1>
+      <p class="hint">English questions. After each answer you see feedback. Short answers: reveal a model outline. Click <strong>New set</strong> for a random draw.</p>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" id="btnZh" class="ghost" title="Toggle Chinese translation">中文对照</button>
+      <button type="button" id="btnNew">New set</button>
+      <button type="button" id="btnSame" class="secondary">Retry this item</button>
+      <span class="badge" id="meta">0 items · 0/0</span>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div id="stage"></div>
+  </div>
+
+  <script>
+(function () {
+  const MCQ_BANK = [
+    {
+      q: "In this course’s framework, the EU CBAM is best classified as which type of policy tool?",
+      q_zh: "本课程框架中，欧盟 CBAM 主要属于哪一类政策工具？",
+      opts: ["Stick (constraint / compliance)", "Carrot (subsidy / incentive)", "Bridge (blended finance)", "Voluntary initiative only"],
+      opts_zh: ["Stick（约束/合规）", "Carrot（补贴激励）", "Bridge（混合融资）", "仅自愿倡议"],
+      correct: 0,
+      exp: "CBAM prices embedded carbon on imports—raising compliance cost and pushing abatement. That is a “stick”-style regulatory tool, like carbon taxes or ETS.",
+      exp_zh: "CBAM 对进口品隐含碳计价，属于提高合规成本、推动减排的「棍棒」型监管（Stick），与碳税/ETS 同属约束逻辑。"
+    },
+    {
+      q: "Which option best matches a typical “Carrot” example in this course?",
+      q_zh: "以下哪项最符合「Carrot」在本课中的典型例子？",
+      opts: ["US IRA tax credits and industrial subsidies", "EU CBAM reporting", "Mandatory sustainability disclosure", "Internal carbon pricing (ICP)"],
+      opts_zh: ["美国 IRA 中的税收抵免与产业补贴", "欧盟 CBAM 申报", "强制可持续披露", "内部碳价 ICP"],
+      correct: 0,
+      exp: "The IRA and similar plans use credits/subsidies to cut the cost of green investment—Carrot. CBAM/disclosure are more stick or transparency tools.",
+      exp_zh: "IRA、绿色工业计划等通过补贴/抵免降低绿色投资成本，属于 Carrot。CBAM/披露多为 Stick 或透明度工具。"
+    },
+    {
+      q: "The core purpose of blended finance is usually to:",
+      q_zh: "混合融资（Blended Finance）的核心目的通常是？",
+      opts: ["Use public/philanthropic capital to take higher risk and crowd in private finance", "Fully replace private investment", "Remove due diligence", "Invest only in rich countries"],
+      opts_zh: ["用公共/慈善资金承担更高风险，以动员私人资本进入项目", "完全替代私人投资", "取消项目尽职调查", "只对发达国家投资"],
+      correct: 0,
+      exp: "Blended structures (first-loss, guarantees, subordinated tranches) de-risk projects and mobilise private capital—they do not replace markets.",
+      exp_zh: "混合融资通过首损、担保、劣后等结构「去风险」，撬动私人部门资金，而非取代市场。"
+    },
+    {
+      q: "Which statement best captures a key difference between an ETS and a carbon tax?",
+      q_zh: "ETS（排放交易体系）与碳税的主要区别，下列哪项最贴切？",
+      opts: ["ETS: cap + trading sets the price; carbon tax: government fixes the price", "They are identical", "ETS only taxes households", "A carbon tax cannot reduce emissions"],
+      opts_zh: ["ETS 通常由总量上限与市场交易形成价格；碳税由政府直接定价", "二者完全相同", "ETS 只对家庭征收", "碳税不能用于减排"],
+      correct: 0,
+      exp: "ETS is typically cap-and-trade; a carbon tax fixes price but not necessarily total emissions. Countries often combine tools.",
+      exp_zh: "ETS 多为 cap-and-trade；碳税为固定价格工具。实务中各国可组合使用。"
+    },
+    {
+      q: "One main reason firms adopt an internal carbon price (ICP) is to:",
+      q_zh: "企业采用内部碳价（ICP）的主要动机之一是？",
+      opts: ["Manage future regulatory risk if carbon pricing expands or tightens", "Avoid all taxes", "Replace financial statements", "Marketing only"],
+      opts_zh: ["管理未来被纳入碳监管或碳价上升的战略与投资风险", "规避所有税收", "替代财务报表", "仅用于营销"],
+      correct: 0,
+      exp: "ICP internalises carbon cost in decisions before mandatory coverage—hedging policy uncertainty.",
+      exp_zh: "ICP 帮助尚未被强制覆盖的企业提前把碳成本内化进投资决策，对冲政策不确定性。"
+    },
+    {
+      q: "Sustainability disclosure (e.g. IFRS S1/S2 direction) mainly helps by:",
+      q_zh: "可持续信息披露（如 IFRS S1/S2 方向）在课程叙事中主要有助于？",
+      opts: ["Improving comparability and assurance, curbing greenwash, protecting investors", "Removing all environmental rules", "Guaranteeing higher stock prices", "Replacing carbon taxes"],
+      opts_zh: ["提高可比性与鉴证，抑制 greenwash，保护投资者", "取消所有环境监管", "保证股价永远上涨", "取代碳税"],
+      correct: 0,
+      exp: "Standardised, mandatory disclosure reduces misleading green claims and improves market information quality.",
+      exp_zh: "强制、标准化披露减少误导性绿色宣传，改善资本市场信息质量。"
+    },
+    {
+      q: "“Green data as a financial asset” in this course may include:",
+      q_zh: "「绿色数据作为金融资产」在课内可能包括？",
+      opts: ["Traceable data that improves certification and pricing (e.g. battery passport)", "Selling any personal data", "Nothing to do with emissions", "Only cash deposits"],
+      opts_zh: ["可追溯数据改善认证与融资定价（如电池护照）", "任意用户隐私数据直接出售", "与碳排放无关", "仅指现金存款"],
+      correct: 0,
+      exp: "Traceability cuts information asymmetry and supports green certification, supply-chain finance, and risk management.",
+      exp_zh: "可追溯性降低信息不对称，支撑绿色认证、供应链金融与风险管理。"
+    },
+    {
+      q: "MDB guarantees for projects in developing countries often work by:",
+      q_zh: "MDB（多边开发银行）担保对发展中国家项目的常见作用是？",
+      opts: ["Credit enhancement, lower financing cost, crowd in private capital", "Replacing host-country law", "Guaranteeing zero risk", "Grant-only finance"],
+      opts_zh: ["信用增级，降低融资成本，动员私人资本", "替代东道国法律", "保证零风险", "只发放赠款"],
+      correct: 0,
+      exp: "Guarantees can lift credit ratings and attract commercial loans and bonds.",
+      exp_zh: "担保可提升项目信用等级，吸引商业贷款与债券投资。"
+    },
+    {
+      q: "One important driver of the widening SDG financing gap, as noted in the course, is:",
+      q_zh: "课程指出 SDG 融资缺口扩大的重要驱动因素之一是？",
+      opts: ["Rising investment needs for climate and energy transition", "Zero global population", "Closed stock markets", "Only rich countries need finance"],
+      opts_zh: ["气候与能源转型相关投资需求上升", "全球人口归零", "股市关闭", "仅发达国家需要融资"],
+      correct: 0,
+      exp: "Slides stress climate response as a major source of extra financing demand.",
+      exp_zh: "课件强调气候响应是融资需求增长主因之一。"
+    },
+    {
+      q: "Which is NOT a common reason private investors under-invest in some SDG-linked projects?",
+      q_zh: "私人部门对部分 SDG 项目投资意愿低，常见原因不包括？",
+      opts: ["Such projects always earn higher returns than every traditional sector", "Externalities and public-good features", "Some projects are not bankable enough", "Greenwash undermines trust"],
+      opts_zh: ["项目回报率一定高于所有传统行业", "外部性与公共品属性", "部分项目不够 bankable", "绿色洗白打击信任"],
+      correct: 0,
+      exp: "Many SDG projects have high social value but limited commercial return or high risk—the claim that returns are “always higher” is wrong.",
+      exp_zh: "许多 SDG 项目社会价值高但商业回报有限或风险高；第一项「一定更高」不符合课件辩证论述。"
+    },
+    {
+      q: "Governments “leverage” private capital (vs. only spending public money) mainly because:",
+      q_zh: "政府「撬动」私人资本（相对单纯增加财政支出）的关键逻辑是？",
+      opts: ["Rules and laws can reshape risk–return and steer huge private flows", "Government capital is unlimited", "Private investment is banned", "Only tariffs matter"],
+      opts_zh: ["规制与立法可改变风险—收益结构，引导巨量私人资本配置", "政府资本无限", "禁止私人投资", "仅提高关税"],
+      correct: 0,
+      exp: "Public budgets are limited; rule-making power can reconfigure market incentives.",
+      exp_zh: "课件强调政府资本有限，但规则制定权可重塑市场激励。"
+    },
+    {
+      q: "Much US IRA climate support reaches firms mainly through:",
+      q_zh: "美国 IRA 中大量气候相关支持通过何种形式给企业？",
+      opts: ["Tax credits (and mechanisms like direct pay)", "Only unconditional cash grants", "Only fines", "Banning renewables"],
+      opts_zh: ["税收抵免（及 direct pay 等机制）", "仅现金直补无条件", "仅罚款", "禁止可再生能源"],
+      correct: 0,
+      exp: "The IRA relies heavily on tax credits to pull in private investment; slides mention direct pay.",
+      exp_zh: "IRA 以税收抵免为主拉动私人投资；课件提到 direct pay。"
+    },
+    {
+      q: "Which is most like a “Bridge” mechanism?",
+      q_zh: "下列哪项最像「Bridge」机制？",
+      opts: ["Public first-loss layer so a project reaches commercial bankability", "Only raising fossil subsidies", "Removing all environmental law", "A per-head tax on individuals"],
+      opts_zh: ["公共部门提供首损层，使项目达到商业融资门槛", "单纯提高化石能源补贴", "取消所有环境法", "对个人征收人头税"],
+      correct: 0,
+      exp: "Bridge connects public and private capital—blended finance, guarantees, etc.",
+      exp_zh: "Bridge 指混合融资、担保等连接公共与私人资本的桥梁。"
+    },
+    {
+      q: "The “financial channel” through which climate policy attracts sustainable investment is closest to:",
+      q_zh: "气候政策吸引可持续投资的「金融渠道」含义接近？",
+      opts: ["Scaling sustainable assets, lowering financing cost or improving risk appetite", "Closing capital markets", "Banning foreign investment", "Only affecting manufacturing"],
+      opts_zh: ["扩大可持续资产规模、降低融资成本或提高风险承受", "关闭资本市场", "禁止外资", "只影响制造业"],
+      correct: 0,
+      exp: "Slides distinguish financial channels (money flows and cost of capital) from impact channels (real abatement).",
+      exp_zh: "课件区分金融渠道（资金流入与成本）与影响渠道（减排实效）。"
+    },
+    {
+      q: "The Carbon Border Adjustment Mechanism mainly targets:",
+      q_zh: "Carbon Border Adjustment Mechanism 针对的主要对象是？",
+      opts: ["Embedded emissions of carbon-intensive imports into the jurisdiction", "Only household electricity", "Fishing licences", "Personal income tax"],
+      opts_zh: ["进口到管辖区的、碳密集型产品的隐含排放", "仅国内家庭用电", "海洋渔业捕捞证", "个人所得税"],
+      correct: 0,
+      exp: "CBAM adjusts for carbon content / carbon price differences on imported products.",
+      exp_zh: "CBAM 对进口产品生产过程的碳排放/碳价差异进行调节。"
+    },
+    {
+      q: "In blended finance, “capital stack” mainly refers to:",
+      q_zh: "「资本栈（capital stack）」在混合融资语境下主要指？",
+      opts: ["Layered capital (grants, subordinated, senior debt) with different risk/return", "A single bank loan", "IPO only", "Central bank reserves"],
+      opts_zh: ["不同层级资金（赠款、劣后、优先债等）的风险与回报安排", "单一银行贷款", "仅股票 IPO", "央行准备金"],
+      correct: 0,
+      exp: "The stack defines who bears losses first and who earns a fixed return.",
+      exp_zh: "分层结构决定谁先承担损失、谁获固定回报。"
+    },
+    {
+      q: "Greenwash, as emphasised in the slides, tends to increase:",
+      q_zh: "绿色洗绿（greenwash）带来的后果，课件倾向强调？",
+      opts: ["Legal action, fines, and reputational risk", "Automatic subsidies", "Zero emissions", "No investor impact"],
+      opts_zh: ["法律诉讼、罚款与声誉风险上升", "自动获得补贴", "排放自动为零", "投资者完全不受影响"],
+      correct: 0,
+      exp: "False or exaggerated claims can trigger litigation and regulatory penalties.",
+      exp_zh: "虚假或夸大声明可能引发诉讼与监管处罚。"
+    },
+    {
+      q: "Which fits “constraints on public finance” best?",
+      q_zh: "下列哪项更符合「公共资金约束」的叙述？",
+      opts: ["Higher post-pandemic debt, political opportunity cost, rating limits on borrowing", "Governments can print money at no cost", "No country runs deficits", "ODA grows without limit"],
+      opts_zh: ["疫情后债务上升、政治机会成本高、评级约束筹资能力", "政府可无限印钞无成本", "所有国家均无赤字", "ODA 无限增长"],
+      correct: 0,
+      exp: "Slides discuss budget limits and sovereign financing constraints.",
+      exp_zh: "课件讨论公共预算与主权融资约束。"
+    },
+    {
+      q: "Digital traceability / battery passports may link to point-of-sale financing because:",
+      q_zh: "数字溯源/电池护照与「点-of-sale financing」在课内可能的联系是？",
+      opts: ["Traceability cuts information gaps and supports end-user finance and pricing", "Ending all loan approval", "Entertainment only", "No link to finance"],
+      opts_zh: ["可追溯信息降低信息不对称，支撑终端融资与产品溢价", "取消所有贷款审批", "仅用于娱乐", "与金融无关"],
+      correct: 0,
+      exp: "Traceable data can underpin credit and risk management in consumer finance (as in slides).",
+      exp_zh: "可追溯数据可作为信用与风险管理基础，与消费金融场景结合（以课件为准）。"
+    },
+    {
+      q: "If international climate finance shrinks or fragments geopolitically, the course suggests:",
+      q_zh: "国际气候融资减少或地缘碎片化可能导致的后果，课程方向更接近？",
+      opts: ["Vulnerable countries and data projects suffer; SDG progress slows", "Climate fixes itself automatically", "Global emissions fall to zero", "Private sector exits all investment"],
+      opts_zh: ["脆弱国家与数据项目受挫，SDG 进度放缓", "自动解决气候问题", "全球碳排放归零", "私营部门退出一切投资"],
+      correct: 0,
+      exp: "Slides mention tighter aid and geopolitical risk hurting SDGs and data capacity.",
+      exp_zh: "课件提及援助收紧、地缘风险对 SDG 与数据能力的威胁。"
+    },
+    {
+      q: "The EU ETS is a typical example of:",
+      q_zh: "欧盟 ETS 属于哪类定价机制的典型代表？",
+      opts: ["Cap-and-trade", "A fixed carbon tax", "Voluntary donations", "Consumption tax"],
+      opts_zh: ["总量控制与交易（cap-and-trade）", "固定碳税", "自愿捐款", "消费税"],
+      correct: 0,
+      exp: "EU ETS is cap-and-trade; other jurisdictions use variants (e.g. intensity benchmarks).",
+      exp_zh: "欧盟 ETS 为 cap-and-trade；中国等存在基准强度型等变体。"
+    },
+    {
+      q: "“First-loss” in blended finance usually means:",
+      q_zh: "「首损（first-loss）」在混合融资中通常指？",
+      opts: ["Public or philanthropic capital absorbs the earliest losses", "Investors never lose", "Banks take zero risk", "Only for deposits"],
+      opts_zh: ["公共或慈善资金优先承担最先发生的损失", "投资者永不亏损", "银行不承担任何风险", "只适用于存款"],
+      correct: 0,
+      exp: "First-loss layers protect private investors and reduce their downside.",
+      exp_zh: "首损层提高对私人投资者的保障，降低其风险敞口。"
+    },
+    {
+      q: "Sustainable investing vs. short-term trading: the course stresses that:",
+      q_zh: "可持续投资（sustainable investing）与仅追求短期套利的区别，课件强调？",
+      opts: ["ESG factors may be used for return or impact—motives need scrutiny", "Return is never required", "It equals charity", "Unrelated to climate policy"],
+      opts_zh: ["纳入 ESG 等因子，但动机可能是回报也可能是影响，需辨别", "必然不要求回报", "等同于慈善", "与气候政策无关"],
+      correct: 0,
+      exp: "Some investors enter for financial reasons, not necessarily climate impact.",
+      exp_zh: "课件指出部分投资者因回报而进入，未必出于气候影响动机。"
+    },
+    {
+      q: "Which is LEAST like a “Stick”?",
+      q_zh: "下列哪项最不属于「Stick」？",
+      opts: ["Large-scale green tax credits (IRA-style)", "CBAM", "Mandatory disclosure", "Carbon pricing regulation"],
+      opts_zh: ["大规模绿色税收抵免（IRA 类）", "CBAM", "强制披露", "碳价监管"],
+      correct: 0,
+      exp: "IRA credits are Carrot; the others are closer to constraint or transparency.",
+      exp_zh: "IRA 税收抵免属 Carrot；其余更偏约束与透明度。"
+    },
+    {
+      q: "The World Bank Group’s guarantee platform (as discussed) mainly aims to:",
+      q_zh: "世界银行体系中的担保平台（课内提及）主要目的更接近？",
+      opts: ["Coordinate and strengthen guarantee tools to crowd in private finance", "Replace commercial banks", "Cancel sovereign debt", "Lend only to rich countries"],
+      opts_zh: ["统一与增强担保工具，动员私人部门参与发展融资", "取代商业银行", "取消主权债务", "只对发达国家贷款"],
+      correct: 0,
+      exp: "It is an MDB-side tool to improve investability and risk sharing.",
+      exp_zh: "属 MDB 侧增强可投资性与风险分担。"
+    }
+  ];
+
+  const SHORT_BANK = [
+    {
+      q: "Give one example each of Stick, Carrot, and Bridge, and explain how they affect firms’ cost of capital or investment choices.",
+      q_zh: "用「Stick / Carrot / Bridge」各举一例，并说明它们如何影响企业的融资成本或投资决策。",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Define the three tools in one line each. A Stick raises the cost of polluting or of hiding information. A Carrot lowers the cost of clean choices. A Bridge shares risk so private money can enter projects that look too risky alone.\n\n" +
+        "• Stick example — EU CBAM or an emissions trading scheme (ETS): these tools put a price on carbon or on embedded emissions in trade. For a firm, that means higher operating cost for high-carbon output, more compliance staff, and sometimes a need to buy allowances or certificates. The cost of capital can rise if lenders see higher policy and legal risk, but the firm may also speed up investment in cleaner technology to avoid future charges.\n\n" +
+        "• Carrot example — US IRA-style tax credits: subsidies and credits cut the after-tax cost of building solar, batteries, or clean factories. That can lift the internal rate of return (IRR) of a project and make banks more willing to lend, so the weighted average cost of capital (WACC) may fall for qualifying green assets.\n\n" +
+        "• Bridge example — blended finance with an MDB guarantee or a first-loss public layer: public money takes losses first, so private investors face a smaller downside. Risk premia can drop, credit ratings improve, and a project that was not bankable can reach financial close.\n\n" +
+        "• Bring it together: Sticks change relative prices and compliance burden; Carrots change after-tax returns; Bridges change who bears risk. All three shift where money goes in the real economy.",
+      ref_zh:
+        "【分点思路（中文对照，可与英文论点一一对应）】\n\n" +
+        "• 先各用一句话定义：Stick 提高污染或隐瞒信息的成本；Carrot 降低绿色选择的成本；Bridge 通过分担风险让私人资金进入原本过险的项目。\n\n" +
+        "• Stick 例（CBAM 或 ETS）：对碳或贸易中隐含排放计价 → 高碳产品运营成本上升、合规与人力投入增加、可能需购配额/证书；融资成本或因政策与法律风险上升，但也可能倒逼企业投资减排技术。\n\n" +
+        "• Carrot 例（IRA 类税收抵免）：补贴与抵免降低绿电、电池、清洁制造等税后投资成本 → 项目 IRR 上升，银行更愿意放贷，合格绿色资产加权平均资本成本（WACC）可能下降。\n\n" +
+        "• Bridge 例（混合融资 + MDB 担保或公共首损层）：公共资金先承担损失 → 私人部门下行风险缩小、风险溢价下降、评级改善，原本不够 bankable 的项目可达成融资。\n\n" +
+        "• 综合：三类工具分别从相对价格与合规负担、税后收益、风险分配三方面改变资金流向。"
+    },
+    {
+      q: "Why is “public capital is limited, but regulatory power can mobilise private capital”? Link briefly to the SDG financing gap.",
+      q_zh: "为什么说「政府资本有限，但规制权可以撬动私人资本」？请结合 SDG 融资缺口简要说明。",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Start with the SDG financing gap: the UN-style message in the course is that trillions of dollars are needed each year for climate and development, while public budgets are not large enough to pay for everything. After COVID-19, many governments face higher debt, tighter ratings, and political limits on tax and spending.\n\n" +
+        "• So “public capital is limited” means: aid, grants, and sovereign borrowing cannot close the gap alone. Even if ODA and MDB finance grow, they remain small compared with global private assets under management.\n\n" +
+        "• “Regulatory power can mobilise private capital” means: rules change incentives for the whole market. A carbon price, a border measure like CBAM, mandatory disclosure (IFRS S1/S2 direction), or product standards shift relative prices and risks. Firms and investors then reallocate money without the government writing every cheque.\n\n" +
+        "• Add Carrots and Bridges: industrial policy (e.g. IRA credits) and blended finance do spend public money, but the aim is often to crowd in private finance, not to replace it.\n\n" +
+        "• Conclude: the course story is balanced — use law and design of markets to steer the large stock of private capital toward SDG-aligned projects, because public money alone cannot fill the gap.",
+      ref_zh:
+        "【分点思路】\n\n" +
+        "• 先点出 SDG 融资缺口：气候与发展每年需巨额投资，而公共预算无法包办；疫情后多国债务、评级与政治约束收紧，「政府资本有限」。\n\n" +
+        "• 援助、赠款、主权借款虽重要，相对全球私人可投资金仍属有限；即便 ODA/MDB 增加，也难以单独填满缺口。\n\n" +
+        "• 「规制权撬动私人资本」：碳价、CBAM、强制披露（IFRS S1/S2 方向）、产品标准等改变全市场的相对价格与风险，企业与投资者在不靠政府逐笔买单的情况下重新配置资金。\n\n" +
+        "• 结合 Carrot 与 Bridge：IRA 类抵免、混合融资等虽动用公共资金，目的常为撬动私人部门而非取代市场。\n\n" +
+        "• 结论：以法律和制度设计引导巨量私人资本流向与 SDG 一致的项目，因单靠公共资金填不平缺口。"
+    },
+    {
+      q: "Compare ETS and a carbon tax: price formation, and one strength/weakness each.",
+      q_zh: "比较 ETS 与碳税：价格形成机制、政策优劣各一点。",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Price formation — ETS: the government sets a cap on total emissions (or a benchmark system in some countries). Allowances are traded, so the carbon price is discovered by the market and moves with supply and demand. A carbon tax: the government fixes a price per tonne; emitters pay that rate, so the price path is more predictable, but total emissions are not fixed by the scheme itself.\n\n" +
+        "• Strength of ETS (example): if climate targets tighten, the cap can fall and the policy has a clear quantity story — useful when the country cares most about meeting a national emissions budget.\n\n" +
+        "• Weakness of ETS: price volatility can worry firms and banks; if the market is badly designed, prices may swing or stay too low. Administrative and monitoring costs can also be high.\n\n" +
+        "• Strength of carbon tax: simple message — “every tonne has a known cost”; good for long-term investment planning and sometimes lower transaction costs than a full trading system.\n\n" +
+        "• Weakness of carbon tax: total emissions are not guaranteed; if the tax is too low or exemptions are wide, emissions may fall slowly. Political pressure can also freeze the tax rate.\n\n" +
+        "• Short conclusion: many real-world systems mix elements; the exam wants you to show you understand quantity vs price instruments, not to claim one is always better.",
+      ref_zh:
+        "【分点思路】\n\n" +
+        "• 价格形成：ETS 设总量（或基准强度型等变体），配额交易，价格由市场供求决定；碳税由政府定单价，价格路径更可预期，但方案本身不直接锁定总排放量。\n\n" +
+        "• ETS 优点示例：总量可随气候目标下调，「控总量」叙事清晰，适合强调国家排放预算。\n\n" +
+        "• ETS 缺点：价格波动可能增加企业与银行不确定性；设计不当可能价过低或波动过大；监测与行政成本较高。\n\n" +
+        "• 碳税优点：规则简单、长期规划友好，有时交易成本低。\n\n" +
+        "• 碳税缺点：总排放不确定；税率偏低或豁免过多则减排慢；政治上税率易冻结。\n\n" +
+        "• 结论：实务常混合使用；答题应体现对「数量工具 vs 价格工具」的理解，避免绝对化。"
+    },
+    {
+      q: "What financial or compliance effects might CBAM have on high-carbon exports to the EU?",
+      q_zh: "CBAM 对向欧盟出口的高碳产业可能产生哪些财务或合规影响？",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Place CBAM as a Stick in the course framework: it targets embedded carbon in certain imports into the EU, so exporters must care about emissions along the production chain, not only about the factory gate in Europe.\n\n" +
+        "• Compliance effects: firms need reliable carbon accounting, verified data, and possibly third-party checks. That adds fixed cost (systems, audits) and staff time. If data are weak, the firm may pay more at the border or face delays — a direct operational risk.\n\n" +
+        "• Financial effects: higher effective export cost can squeeze margins for high-carbon goods (e.g. steel, cement-related products, depending on scope in the slides). Firms may pass costs to buyers, lose market share, or invest in abatement and cleaner electricity to stay competitive.\n\n" +
+        "• Investment and financing: banks may reassess trade-finance and working-capital risk if EU customers demand proof of low-carbon supply. Capex for energy efficiency or fuel switching can rise; if the plan is credible, some green credit lines may open.\n\n" +
+        "• Strategic effects: suppliers may diversify markets, relocate production to cleaner grids, or sign long-term power purchase agreements for renewables — all linked to ideas from climate policy and traceability weeks.\n\n" +
+        "• One-line conclusion: CBAM links trade, carbon content, and finance; preparation cost and border charges can both move the P&L.",
+      ref_zh:
+        "【分点思路】\n\n" +
+        "• 框架：CBAM 属 Stick，针对输欧产品的隐含碳，企业须关注全链排放数据。\n\n" +
+        "• 合规：可靠碳核算、鉴证与系统投入 → 固定成本与人力上升；数据薄弱则面临更高边境成本或通关风险。\n\n" +
+        "• 财务：高碳品边际成本上升、利润受压；可向买方转嫁、丢份额，或投资减排与清洁电力以维持竞争力。\n\n" +
+        "• 投融资：贸易融资与营运资金风险可能被重估；能效与燃料替代资本开支上升；若转型路径可信，或可获得绿色信贷支持。\n\n" +
+        "• 战略：开拓非欧市场、迁往更清洁电网、签署长期购电协议等，可与气候政策周、数字溯源周知识串联。\n\n" +
+        "• 结论：CBAM 把贸易、碳含量与融资连在一起，合规成本与边境调节均会影响损益。"
+    },
+    {
+      q: "How can sustainability disclosure curb greenwash? Why does it matter for investors?",
+      q_zh: "可持续信息披露如何抑制 greenwash？对投资者有何意义？",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Define greenwash: marketing or reports that make a firm look greener than it really is. It breaks trust and mis-prices risk in capital markets.\n\n" +
+        "• How disclosure helps: mandatory rules ask for comparable topics (for example climate-related risks and opportunities in the IFRS S1/S2 direction). When firms must use the same broad structure, investors can line up peers side by side instead of reading colourful stories only.\n\n" +
+        "• Assurance and enforcement: if disclosure must be checked by auditors or subject to regulator review, false or vague claims become legally and reputationally costly. That raises the expected penalty for greenwash.\n\n" +
+        "• Materiality: serious frameworks push firms to say what matters for cash flows and strategy, not only cherry-picked charity photos. That links the sustainability file to valuation.\n\n" +
+        "• Why investors care: pension funds and asset managers need stable metrics to build portfolios, to price transition risk, and to meet their own duties to clients. Better data reduce surprise shocks and support more accurate cost of capital for brown vs green assets.\n\n" +
+        "• Link to the course: disclosure is often grouped with Stick-type pressure (rules) rather than voluntary pledges; together with carbon prices and trade measures, it shapes where money flows.\n\n" +
+        "• Conclusion: disclosure does not end greenwash alone, but it improves information quality and raises the cost of misleading statements.",
+      ref_zh:
+        "【分点思路】\n\n" +
+        "• 定义洗绿：宣传或报告夸大绿色程度 → 损害信任、使风险定价失真。\n\n" +
+        "• 披露如何抑制：强制规则要求可比主题（如 IFRS S1/S2 方向下的气候风险与机遇），便于横向比较，减少仅靠「故事」的空间。\n\n" +
+        "• 鉴证与执法：须经审计或监管审查时，虚假或空洞表述面临法律与声誉成本，提高洗绿预期代价。\n\n" +
+        "• 重要性原则：促使企业报告与现金流、战略相关的实质内容，而非仅挑选有利片段。\n\n" +
+        "• 对投资者：养老金与资管需要稳定指标做组合与转型风险定价、履行受托责任；更好数据减少意外冲击，改善棕/绿资产资本成本估计。\n\n" +
+        "• 与课程衔接：披露常属规则压力（Stick），与碳价、贸易措施共同影响资金流向。\n\n" +
+        "• 结论：披露不能单独终结洗绿，但可提升信息质量并抬高误导性陈述的成本。"
+    },
+    {
+      q: "Why can public first-loss in blended finance crowd in private capital?",
+      q_zh: "解释混合融资中「公共资金承担首损」为何可能撬动私人资本。",
+      ref:
+        "Suggested answer (bullet points; ~200+ words; simple English):\n\n" +
+        "• Core idea: many SDG-type projects (renewables in emerging markets, climate adaptation, water) offer social benefits but look too risky for commercial lenders at standard terms. Private investors hate large downside risk and demand a high risk premium — or they simply say no.\n\n" +
+        "• What first-loss means: a public or philanthropic tranche agrees to lose money before private senior lenders or bondholders. In a simple story, if the project fails partly, the first-loss layer absorbs losses up to its size, so the private layer’s expected loss falls.\n\n" +
+        "• Effect on pricing: when expected loss drops, the required return (spread) on private debt can fall. The project’s overall cost of capital becomes closer to a normal infrastructure loan, so the deal can reach financial close.\n\n" +
+        "• Effect on ratings and due diligence: multilateral guarantees or first-loss from an MDB can also improve the credit profile because lenders trust the structure. That is the “credit enhancement” idea from the MDB week.\n\n" +
+        "• Link to capital stack: grants and subordinated public equity sit lower in the stack; senior private debt sits higher. The order of who gets paid, and who loses first, is exactly how blended finance is designed.\n\n" +
+        "• Limit (balanced point): public money is scarce, so first-loss must be used where additionality is real — i.e. the private money would not have come without it.\n\n" +
+        "• Conclusion: first-loss is a Bridge tool; it trades a small amount of public risk for a large amount of private capital.",
+      ref_zh:
+        "【分点思路】\n\n" +
+        "• 核心：许多 SDG 类项目社会效益高但商业风险偏高，私人部门要求高风险溢价或直接拒绝。\n\n" +
+        "• 首损含义：公共或慈善层级约定在私人优先债/债持有人之前先承担损失，私人层级预期损失下降。\n\n" +
+        "• 对定价：预期损失下降 → 私人债务所需利差可下降，项目整体资本成本接近可融资水平。\n\n" +
+        "• 对评级与尽调：MDB 担保或公共首损改善信用结构（增信），与第九周 MDB 内容衔接。\n\n" +
+        "• 与资本栈：赠款、劣后公共股在底层；私人优先债在上层；损失顺序即混合融资设计核心。\n\n" +
+        "• 平衡：公共资金有限，首损应用于确有「额外性」之处——没有它私人资金不会进入。\n\n" +
+        "• 结论：首损属 Bridge 工具，以少量公共风险换取大量私人资本。"
+    }
+  ];
+
+  const MCQ_PER_SESSION = 12;
+  const SHORT_PER_SESSION = 3;
+
+  let session = [];
+  let idx = 0;
+  let answered = false;
+  let correctCount = 0;
+  let mcqAnswered = 0;
+  let lastMcqScore = null;
+
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("bar");
+  const meta = document.getElementById("meta");
+  const btnZh = document.getElementById("btnZh");
+
+  btnZh.onclick = function () {
+    document.body.classList.toggle("zh-on");
+    btnZh.classList.toggle("on", document.body.classList.contains("zh-on"));
+    btnZh.textContent = document.body.classList.contains("zh-on") ? "隐藏中文" : "中文对照";
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildSession() {
+    const mcq = shuffle(MCQ_BANK).slice(0, MCQ_PER_SESSION);
+    const sh = shuffle(SHORT_BANK).slice(0, SHORT_PER_SESSION);
+    session = [
+      ...mcq.map((x) => ({ kind: "mcq", data: x })),
+      ...sh.map((x) => ({ kind: "short", data: x }))
+    ];
+    session = shuffle(session);
+    idx = 0;
+    answered = false;
+    correctCount = 0;
+    mcqAnswered = 0;
+    lastMcqScore = null;
+    render();
+  }
+
+  function updateMeta() {
+    const total = session.length;
+    meta.textContent = "Progress " + (idx + 1) + "/" + total + " · MCQ correct " + correctCount + "/" + mcqAnswered;
+    bar.style.width = ((idx + 1) / total) * 100 + "%";
+  }
+
+  function render() {
+    if (session.length === 0) {
+      stage.innerHTML =
+        '<div class="card"><p>Click <strong>New set</strong> to start.</p>' +
+        '<p class="zh-block">点击「新一套题」开始。</p></div>';
+      return;
+    }
+    if (idx >= session.length) {
+      const acc = mcqAnswered ? Math.round((correctCount / mcqAnswered) * 100) : 0;
+      stage.innerHTML =
+        '<div class="summary card">' +
+        "<h2>Session complete</h2>" +
+        "<p>MCQ accuracy: " +
+        acc +
+        "% (" +
+        correctCount +
+        "/" +
+        mcqAnswered +
+        ")</p>" +
+        '<p class="hint zh-block">本套完成 · MCQ 正确率：' + acc + "%（" + correctCount + "/" + mcqAnswered + "）</p>" +
+        '<p class="hint">Click <strong>New set</strong> to practise again.</p>' +
+        '<p class="hint zh-block">想继续刷题请点击「新一套题」。</p>' +
+        '<button type="button" id="btnAgain">Another set</button></div>';
+      document.getElementById("btnAgain").onclick = buildSession;
+      bar.style.width = "100%";
+      meta.textContent = "Session finished";
+      return;
+    }
+
+    const item = session[idx];
+    answered = false;
+
+    if (item.kind === "mcq") {
+      const d = item.data;
+      let html = '<div class="card">';
+      html += '<div class="q-type">Multiple choice</div>';
+      html += '<div class="q-text">' + escapeHtml(d.q);
+      html += '<div class="zh-block">' + escapeHtml(d.q_zh) + "</div></div>";
+      html += '<div class="options" id="opts">';
+      d.opts.forEach(function (opt, i) {
+        html += '<div class="opt-wrap">';
+        html +=
+          '<button type="button" class="opt" data-i="' +
+          i +
+          '">' +
+          String.fromCharCode(65 + i) +
+          ". " +
+          escapeHtml(opt) +
+          "</button>";
+        html += '<div class="opt-zh">' + escapeHtml(d.opts_zh[i]) + "</div></div>";
+      });
+      html += "</div>";
+      html += '<div class="feedback" id="fb"></div>';
+      html += '<div class="toolbar" style="margin-top:1rem">';
+      html += '<button type="button" id="btnNext" disabled>Next</button>';
+      html += "</div></div>";
+      stage.innerHTML = html;
+
+      const fb = document.getElementById("fb");
+      const btnNext = document.getElementById("btnNext");
+
+      document.querySelectorAll(".opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (answered) return;
+          answered = true;
+          const choice = parseInt(btn.getAttribute("data-i"), 10);
+          const ok = choice === d.correct;
+          lastMcqScore = ok;
+          mcqAnswered++;
+          if (ok) correctCount++;
+
+          document.querySelectorAll(".opt").forEach(function (b, j) {
+            b.disabled = true;
+            if (j === d.correct) b.classList.add("correct");
+            else if (j === choice && !ok) b.classList.add("wrongPick");
+          });
+
+          fb.className = "feedback show " + (ok ? "ok" : "bad");
+          fb.innerHTML =
+            "<h4>" +
+            (ok ? "Correct" : "Incorrect") +
+            "</h4>" +
+            "<p>" +
+            escapeHtml(d.exp) +
+            "</p>" +
+            '<div class="exp-zh">' +
+            escapeHtml(d.exp_zh) +
+            "</div>";
+          btnNext.disabled = false;
+          updateMeta();
+        };
+      });
+
+      btnNext.onclick = function () {
+        lastMcqScore = null;
+        idx++;
+        render();
+      };
+    } else {
+      const d = item.data;
+      let html = '<div class="card">';
+      html += '<div class="q-type">Short answer (self-check)</div>';
+      html += '<p class="hint" style="margin:0 0 0.5rem">Model outline: <strong>bullet points</strong>, links topics from the course, English <strong>200+ words</strong>, plain vocabulary (about IELTS 6.5).</p>';
+      html += '<p class="hint zh-block" style="margin:0 0 0.5rem">参考答案：分点作答，综合各周可串联知识点；英文约 <strong>200 词以上</strong>，词汇难度约雅思 6.5，避免过难用词。</p>';
+      html += '<div class="q-text">' + escapeHtml(d.q);
+      html += '<div class="zh-block">' + escapeHtml(d.q_zh) + "</div></div>";
+      html += '<div class="short-area"><label class="hint">Your draft (optional)</label>';
+      html += '<textarea id="ta" placeholder="Leave blank and open the outline below"></textarea></div>';
+      html += '<button type="button" id="btnReveal">Show model outline (bullets, 200+ words)</button>';
+      html +=
+        '<div class="reveal-box" id="rev">' +
+        nl2br(escapeHtml(d.ref)) +
+        '<div class="reveal-zh" id="revZh">' +
+        nl2br(escapeHtml(d.ref_zh)) +
+        "</div></div>";
+      html += '<div class="toolbar"><button type="button" id="btnNext2">Next</button></div></div>';
+      stage.innerHTML = html;
+      document.getElementById("btnReveal").onclick = function () {
+        document.getElementById("rev").classList.add("visible");
+      };
+      document.getElementById("btnNext2").onclick = function () {
+        idx++;
+        render();
+      };
+    }
+    updateMeta();
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function nl2br(s) {
+    return s.replace(/\n/g, "<br>");
+  }
+
+  document.getElementById("btnNew").onclick = buildSession;
+  document.getElementById("btnSame").onclick = function () {
+    if (!session.length || idx >= session.length) return;
+    const item = session[idx];
+    if (item.kind === "mcq") {
+      if (answered && lastMcqScore !== null) {
+        mcqAnswered--;
+        if (lastMcqScore) correctCount--;
+        lastMcqScore = null;
+      }
+      answered = false;
+      render();
+    } else {
+      document.getElementById("rev") && document.getElementById("rev").classList.remove("visible");
+      const ta = document.getElementById("ta");
+      if (ta) ta.value = "";
+    }
+  };
+
+  meta.textContent = 'Click "New set" to start';
+})();
+  </script>
+</body>
+</html>

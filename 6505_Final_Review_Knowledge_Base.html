@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIA 6065 · Financing Sustainability — Review Knowledge Base</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border: #cbd5e1;
+      --ok: #059669;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --zh-muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    header {
+      padding: 1.75rem 1.5rem 1.25rem;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: #0f172a;
+    }
+    .sub { color: var(--muted); font-size: 0.95rem; max-width: 48rem; }
+    .zh-block {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: var(--zh-muted);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    body.zh-on .zh-block { display: block; }
+    body.zh-on h2 .zh-inline { display: inline; }
+    h2 .zh-inline { display: none; font-weight: 500; font-size: 0.95em; color: var(--zh-muted); }
+    .warn-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .search-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(240, 244, 248, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .search-inner {
+      max-width: 52rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .search-inner label { font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+    #btnZh {
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    #btnZh.on { background: var(--accent-soft); border-color: var(--accent); }
+    #q {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: var(--surface);
+    }
+    #q:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    #hitCount { font-size: 0.85rem; color: var(--muted); }
+    nav {
+      padding: 0.5rem 1.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.88rem;
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 52rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+    h2 {
+      font-size: 1.12rem;
+      margin: 1.75rem 0 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--accent-soft);
+      color: #0c4a6e;
+    }
+    h3 { font-size: 1rem; margin: 1.1rem 0 0.45rem; color: #334155; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 0.65rem 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .kb-block.hidden { display: none !important; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: #0c4a6e; }
+    ul { margin: 0.35rem 0; padding-left: 1.2rem; }
+    ul.compact li { margin: 0.25rem 0; }
+    code { background: #e2e8f0; padding: 0.12rem 0.4rem; border-radius: 4px; font-size: 0.88em; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      margin: 0.5rem 0;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    .mcq { margin: 0.45rem 0 0.65rem; }
+    .mcq .q { font-weight: 600; margin-bottom: 0.25rem; }
+    .ans { color: var(--ok); font-size: 0.9rem; margin-top: 0.25rem; }
+    .tip { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; }
+    .exam-hot {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.5rem 0;
+      font-size: 0.92rem;
+    }
+    footer {
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      background: #e8eef4;
+    }
+    #noResults {
+      display: none;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+    }
+    #noResults.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PIA 6065 · Financing Sustainability: Policy &amp; Mechanisms</h1>
+    <p class="sub">A compact review guide (English, ~IELTS 6.5). Content follows themes in the course slide set in this folder; add your own lecture notes for anything not in the PDFs.</p>
+    <p class="tip" style="font-size:0.88rem;margin:0.35rem 0 0">Click <strong>中文对照</strong> in the search bar to show Chinese summaries alongside English.</p>
+    <div class="zh-block">
+      <strong>中文：</strong>本页为考前复习知识库（英文为主）。打开下方「中文对照」可显示中文摘要。内容依据本文件夹内课件主题整理；若课堂另有补充，请以讲义与 Canvas 为准。
+    </div>
+    <div class="warn-box">
+      <strong>Quiz (Week 1 slides):</strong> Canvas in-class quiz · <strong>closed book</strong> · <strong>no internet</strong> · <strong>MCQ</strong> · <strong>1 hour</strong> · covers <strong>Lectures 1–9</strong>. Check the latest Canvas announcement for the exact date.
+    </div>
+    <div class="zh-block">
+      <strong>考试形式（第一周课件）：</strong>Canvas 随堂测 · <strong>闭卷</strong> · <strong>禁上网</strong> · <strong>选择题</strong> · <strong>1 小时</strong> · 范围 <strong>第 1–9 讲</strong>。具体日期以 Canvas 最新公告为准。
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search-inner">
+      <button type="button" id="btnZh" title="Toggle Chinese">中文对照</button>
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="Keyword — CBAM, IRA, ETS, blended, MDB, greenwash, IFRS… 或输入中文" autocomplete="off" />
+      <span id="hitCount"></span>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#coverage">Coverage</a>
+    <a href="#core">Objectives</a>
+    <a href="#pillars">Sticks / Carrots / Bridges</a>
+    <a href="#exam-focus">Exam checklist</a>
+    <a href="#weeks">Weekly topics</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#mock">Practice Q&amp;A</a>
+    <a href="#strategy">Exam tips</a>
+  </nav>
+
+  <main id="mainContent">
+    <p id="noResults">No sections match your search. Try another keyword or clear the box.</p>
+
+    <section id="coverage" class="kb-block" data-keywords="coverage gap week 8 week 9 PDF folder self-check 课件 范围 缺失">
+      <h2>0. Coverage self-check (vs. files in this folder)</h2>
+      <div class="card exam-hot">
+        <p><strong>What this HTML covers:</strong> Learning objectives, Stick/Carrot/Bridge, Weeks 1–7 and Week 9 (split into <em>MDB guarantees</em> and <em>innovation in sustainable finance</em>), glossary, practice Q&amp;A, and exam tips — aligned with quiz scope (Lectures 1–9).</p>
+        <p><strong>Gap to note:</strong> This folder has no separate “Week 8” PDF. If your instructor delivered a Week 8 lecture, add those notes yourself; the official quiz still says <strong>Lectures 1–9</strong>, so cross-check Canvas/slides.</p>
+        <p><strong>Exam focus:</strong> High-yield topics repeated across weeks — tool type (Stick/Carrot/Bridge), ETS vs tax, CBAM &amp; embedded carbon, disclosure vs greenwash, IRA &amp; tax credits, blended finance &amp; first-loss, MDB guarantees &amp; credit enhancement, digital traceability as information for finance.</p>
+      </div>
+      <div class="zh-block">
+        <strong>自查结论：</strong>本 HTML 覆盖课程主干与常见考点（见下节清单）。本文件夹仅有第 1–7 周与第 9 周课件（第 9 周含 MDB 与创新两份）；<strong>无独立第 8 周 PDF</strong>。若老师讲过第 8 周，请自行补笔记；考试范围仍可能为第 1–9 讲，以 Canvas 为准。<strong>高频考点：</strong>三类政策工具归类、ETS 与碳税、CBAM 与隐含碳、披露与洗绿、IRA 与税收抵免、混合融资与首损、MDB 担保与增信、绿色数据/溯源与融资。
+      </div>
+    </section>
+
+    <section id="core" class="kb-block" data-keywords="learning objectives outcomes skills stick carrot bridge carbon tax CBAM IRA blended finance disclosure IFRS sustainable finance">
+      <h2>1. What the course wants you to do <span class="zh-inline">· 课程目标</span></h2>
+      <div class="card">
+        <ul class="compact">
+          <li><strong>Sticks:</strong> Explain how tools such as carbon pricing and border adjustments create <strong>costs and liabilities</strong> for high-carbon firms.</li>
+          <li><strong>Carrots:</strong> Assess how large programmes (e.g. the U.S. <strong>IRA</strong>) use subsidies and tax credits to speed up green technology.</li>
+          <li><strong>Bridges:</strong> Describe how <strong>blended finance</strong> helps <strong>mobilise private money</strong> for projects in emerging markets.</li>
+          <li><strong>Disclosure:</strong> Read and discuss <strong>sustainability reporting</strong> (e.g. IFRS S1/S2 direction) and why it matters for investors and against greenwashing.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li><strong>约束（Stick）：</strong>能说明碳定价、边境调节等如何增加高碳企业的成本与责任。</li>
+            <li><strong>激励（Carrot）：</strong>能评价大型计划（如美国 <strong>IRA</strong>）如何用补贴与税收抵免加速绿色技术。</li>
+            <li><strong>桥梁（Bridge）：</strong>能描述<strong>混合融资</strong>如何帮助在新兴市场<strong>撬动私人资本</strong>。</li>
+            <li><strong>披露：</strong>能讨论可持续报告（如 IFRS S1/S2 方向）及对投资者、抑制洗绿的意义。</li>
+          </ul>
+        </div>
+        <p class="tip"><strong>Memory hook:</strong> Policy changes prices and risks → money flows → projects become (or stay) bankable.</p>
+        <p class="zh-block tip" style="border-left-color:#94a3b8"><strong>记忆：</strong>政策改变价格与风险 → 资金流向变化 → 项目是否可融资。</p>
+      </div>
+    </section>
+
+    <section id="pillars" class="kb-block" data-keywords="stick carrot bridge regulation compliance subsidy incentive blended finance MDB guarantee first-loss capital stack SDG">
+      <h2>2. The big picture: three types of tool <span class="zh-inline">· 三大工具</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Idea in plain English</th>
+            <th>Typical examples in this course</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stick</strong></td>
+            <td>Rules and prices that make pollution or mis-reporting costly.</td>
+            <td>Climate policy (ETS, carbon tax), <strong>CBAM</strong>, mandatory sustainability disclosure (fight greenwash).</td>
+          </tr>
+          <tr>
+            <td><strong>Carrot</strong></td>
+            <td>Rewards and subsidies that make green investment cheaper or more profitable.</td>
+            <td>Industrial policy, <strong>IRA</strong>, EU Green Deal Industrial Plan, China’s “new three” sectors, etc.</td>
+          </tr>
+          <tr>
+            <td><strong>Bridge</strong></td>
+            <td>Ways to share risk so private capital enters SDG-type projects.</td>
+            <td>Blended structures, <strong>MDB guarantees</strong>, first-loss layers, <strong>capital stack</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="zh-block">
+        <table>
+          <thead>
+            <tr><th>类型</th><th>含义</th><th>本课常见例子</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stick</strong></td><td>规则与定价使污染或虚假陈述变贵。</td><td>气候政策（ETS、碳税）、<strong>CBAM</strong>、强制可持续披露（抑制洗绿）。</td></tr>
+            <tr><td><strong>Carrot</strong></td><td>奖励与补贴使绿色投资更便宜或更有利可图。</td><td>产业政策、<strong>IRA</strong>、欧盟绿色工业计划、中国“新三样”等。</td></tr>
+            <tr><td><strong>Bridge</strong></td><td>分担风险，使私人资本进入 SDG 类项目。</td><td>混合融资、<strong>MDB 担保</strong>、首损层、<strong>资本栈</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="exam-focus" class="kb-block" data-keywords="exam checklist hotspot MCQ 考点 必考 distinction definition ETS tax CBAM IRA disclosure blended MDB ICP financial channel">
+      <h2>2b. Exam checklist (high-yield) <span class="zh-inline">· 考点清单</span></h2>
+      <div class="card exam-hot">
+        <ol>
+          <li><strong>Classify the tool:</strong> Stick vs Carrot vs Bridge — CBAM, ETS, tax, IRA credits, blended/MDB.</li>
+          <li><strong>ETS vs carbon tax:</strong> cap-and-trade price vs fixed administrative price; which controls quantity vs price.</li>
+          <li><strong>CBAM:</strong> embedded emissions in imports; trade and compliance cost.</li>
+          <li><strong>ICP:</strong> why firms use a shadow price before mandatory rules bite.</li>
+          <li><strong>Financial vs impact channel:</strong> sustainable finance attracted by policy (money flow) vs real emission cuts.</li>
+          <li><strong>Disclosure:</strong> mandatory, comparable, assured — link to greenwash.</li>
+          <li><strong>IRA:</strong> mainly <strong>tax credits</strong>, direct pay idea.</li>
+          <li><strong>Digital / battery passport:</strong> traceability reduces information gaps → pricing, risk, POS finance.</li>
+          <li><strong>Blended finance:</strong> first-loss, capital stack, mobilisation.</li>
+          <li><strong>MDB guarantees:</strong> credit enhancement, lower cost, crowd-in.</li>
+          <li><strong>Quiz rules:</strong> closed book, no internet, MCQ, 1 h, Lectures 1–9.</li>
+        </ol>
+      </div>
+      <div class="zh-block">
+        <ol>
+          <li><strong>工具归类：</strong>Stick / Carrot / Bridge —— CBAM、ETS、碳税、IRA 抵免、混合融资/MDB。</li>
+          <li><strong>ETS 与碳税：</strong>总量与交易下的价格 vs 政府定价；数量目标与价格可预期性的权衡。</li>
+          <li><strong>CBAM：</strong>进口品<strong>隐含排放</strong>；贸易与合规成本。</li>
+          <li><strong>内部碳价 ICP：</strong>强制政策未到前，用影子价格做投资与风险管理。</li>
+          <li><strong>金融渠道 vs 影响渠道：</strong>资金流入与融资成本 vs 实际减排/适应效果。</li>
+          <li><strong>披露：</strong>强制、可比、可鉴证 —— 与洗绿的关系。</li>
+          <li><strong>IRA：</strong>以<strong>税收抵免</strong>为主，direct pay 等机制。</li>
+          <li><strong>数字溯源/电池护照：</strong>信息可追溯 → 定价与风险管理、终端消费融资。</li>
+          <li><strong>混合融资：</strong>首损、资本栈、撬动私人资本。</li>
+          <li><strong>MDB 担保：</strong>增信、降融资成本、动员私人部门。</li>
+          <li><strong>测验规则：</strong>闭卷、禁网、选择题、1 小时、第 1–9 讲。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="weeks">
+      <h2>3. Weekly map (Lectures 1–9) <span class="zh-inline">· 周次与课件</span></h2>
+      <p class="tip">Slides on disk: Weeks 1–7 + Week 9 (two PDFs). Week 8: add your own notes if taught.</p>
+      <p class="zh-block tip">本地课件：第 1–7 周 + 第 9 周（两份 PDF）。第 8 周若课堂有讲，请自备笔记。</p>
+
+      <article class="kb-block card" data-keywords="week 1 introduction SDG gap climate finance public private ODA synergy regulation leverage trillion">
+        <h3>Week 1 · Introduction</h3>
+        <ul class="compact">
+          <li>The <strong>SDG financing gap</strong> is growing; <strong>climate</strong> is a main driver of extra needs.</li>
+          <li><strong>Public money</strong> is limited (debt, political trade-offs, ratings). <strong>Private money</strong> hesitates because of externalities, public goods, low returns, and greenwashing risk.</li>
+          <li>Instead of only spending more tax money, governments can use <strong>rules</strong> to steer the huge stock of private capital. The course then follows <strong>Stick / Carrot / Bridge</strong>.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li><strong>SDG 融资缺口</strong>扩大，<strong>气候</strong>是重要驱动之一。</li>
+            <li><strong>公共资金</strong>有限（债务、政治权衡、评级）；<strong>私人资本</strong>因外部性、公共品、回报不足、洗绿风险而犹豫。</li>
+            <li>除增税支出外，可用<strong>规则</strong>引导巨量私人资本；课程主线为 <strong>Stick / Carrot / Bridge</strong>。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 2 climate policy ETS cap trade carbon tax ICP internal carbon price carbon credit ESG sustainable investment Zheng">
+        <h3>Week 2 · Climate policy</h3>
+        <ul class="compact">
+          <li>Tools: <strong>ETS</strong> (e.g. EU cap-and-trade; China’s rate-based design), <strong>carbon tax</strong>.</li>
+          <li>Practice: <strong>ICP</strong> (internal carbon price) for future risk; <strong>carbon credits</strong> for compliance or voluntary markets.</li>
+          <li>Climate policy can attract <strong>sustainable investment</strong> through a <strong>financial channel</strong> (more green assets, better terms) and an <strong>impact channel</strong> (real emission cuts).</li>
+          <li>Still, most global emissions face <strong>no meaningful carbon price</strong>.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>工具：<strong>ETS</strong>（如欧盟总量交易；中国等强度/基准型设计）、<strong>碳税</strong>。</li>
+            <li>实务：<strong>ICP</strong> 应对未来风险；<strong>碳信用</strong>用于合规或自愿市场。</li>
+            <li>气候政策可通过<strong>金融渠道</strong>（绿色资产规模、融资条件）与<strong>影响渠道</strong>（实际减排）吸引可持续投资。</li>
+            <li>全球大部分排放仍<strong>缺乏有效碳价</strong>覆盖。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 3 CBAM border adjustment EU import embedded carbon trade finance">
+        <h3>Week 3 · CBAM</h3>
+        <ul class="compact">
+          <li>Why it exists, how it works, ways firms try to adapt, and effects on trade and <strong>trade finance</strong>.</li>
+          <li>It is a <strong>Stick</strong>: it puts a price on <strong>embedded carbon</strong> in imports so producers outside the EU face similar pressure to decarbonise.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>背景、机制、企业应对及对贸易与<strong>贸易融资</strong>的影响。</li>
+            <li>属<strong>Stick</strong>：对进口品<strong>隐含碳</strong>计价，使区外生产者面临与欧盟碳价相近的减排压力。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 4 disclosure transparency greenwash IFRS S1 S2 investor assurance mandatory">
+        <h3>Week 4 · Sustainability disclosure</h3>
+        <ul class="compact">
+          <li>Goals: fight <strong>greenwash</strong>, protect investors, attract sustainable capital.</li>
+          <li><strong>Mandatory, comparable, assured</strong> data reduce vague claims and selective reporting.</li>
+          <li>Global direction includes <strong>IFRS S1/S2</strong>-style climate and sustainability information (details in slides).</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>目标：抑制<strong>洗绿</strong>、保护投资者、吸引可持续资本。</li>
+            <li><strong>强制、可比、经鉴证</strong>的数据减少空泛与选择性披露。</li>
+            <li>全球方向含 <strong>IFRS S1/S2</strong> 类气候与可持续信息（细节见课件）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 5 IRA inflation reduction act tax credit direct pay industrial policy subsidy CBO">
+        <h3>Week 5 · Industrial policy &amp; IRA</h3>
+        <ul class="compact">
+          <li>The <strong>IRA</strong> channels much support through <strong>tax credits</strong>; <strong>direct pay</strong> lets some entities claim full credit even if tax liability is low.</li>
+          <li>It is a classic <strong>Carrot</strong>: pull private investment into clean energy and manufacturing.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li><strong>IRA</strong>大量支持通过<strong>税收抵免</strong>；<strong>direct pay</strong>使部分主体在税负较低时仍可足额获得抵免。</li>
+            <li>典型<strong>Carrot</strong>：拉动私人投资进入清洁能源与制造业。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 6 digital traceability battery passport green data monetization point of sale financing POS">
+        <h3>Week 6 · Digital traceability &amp; battery passports</h3>
+        <ul class="compact">
+          <li><strong>Traceable “green data”</strong> can act like a <strong>financial asset</strong> (better information → better pricing and risk management).</li>
+          <li>Monetisation: sell/licence data, better loan terms, insurance, new products — see slides.</li>
+          <li><strong>Point-of-sale financing</strong> links data and consumer finance at purchase.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>可溯源的「绿色数据」可类似<strong>金融资产</strong>（信息改善 → 定价与风险管理）。</li>
+            <li>货币化：数据许可、贷款条件、保险、新产品等（见课件）。</li>
+            <li><strong>销售点融资</strong>把数据与消费端购买时的金融服务结合。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 7 blended finance de-risking first loss capital stack catalytic mobilisation">
+        <h3>Week 7 · Blended finance</h3>
+        <ul class="compact">
+          <li>Anatomy: risk sharing, <strong>first-loss</strong> public or philanthropic layers, <strong>capital stack</strong>.</li>
+          <li>Charts show market size and mobilisation trends (read axes in class).</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>结构：风险分担、公共/慈善<strong>首损层</strong>、<strong>资本栈</strong>。</li>
+            <li>课件图表：市场规模与撬动趋势（坐标轴以课堂为准）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 8 missing gap lecture canvas 第八周 补充">
+        <h3>Week 8 · (No PDF in this folder)</h3>
+        <ul class="compact">
+          <li>The quiz scope is <strong>Lectures 1–9</strong>. If Week 8 was taught (e.g. case study or guest lecture), capture definitions and any policy examples in your notes.</li>
+          <li>Use Canvas and your own materials to fill this gap.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>考试范围含<strong>第 1–9 讲</strong>。若第 8 周有案例或嘉宾课，请把定义与政策例子记在笔记里。</li>
+            <li>请用 Canvas 与课堂材料补全本节。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 9 MDB multilateral development bank guarantee World Bank credit enhancement innovation sustainable finance cat bond debt for nature ABS carbon forward">
+        <h3>Week 9a · MDB guarantees</h3>
+        <ul class="compact">
+          <li><strong>MDBs</strong> and <strong>guarantees</strong> can <strong>enhance credit</strong> and lower funding costs for sovereigns and projects.</li>
+          <li>Aligns with file: <code>第九周MDBGuarantees.pdf</code>.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li><strong>多边开发银行</strong>与<strong>担保</strong>可<strong>增信</strong>、降低主权与项目融资成本。</li>
+            <li>对应课件：<code>第九周MDBGuarantees.pdf</code>。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kb-block card" data-keywords="week 9 innovation sustainable finance green bond carbon market fintech cat bond debt swap ABS forward">
+        <h3>Week 9b · Innovation in sustainable finance</h3>
+        <ul class="compact">
+          <li>Slides may survey instruments (e.g. green bonds, carbon-market tools, structured risk transfer) — memorise <strong>mechanisms and roles</strong>, not every number.</li>
+          <li>Examples in class may include forward carbon credits, debt-for-climate/nature swaps, cat bonds, green ABS — verify wording on your PDF.</li>
+          <li>File: <code>第九周InnovationSF.pdf</code>.</li>
+        </ul>
+        <div class="zh-block">
+          <ul class="compact" style="margin:0">
+            <li>可持续金融创新工具（如绿色债券、碳市场相关工具等）——掌握<strong>机制与作用</strong>，不必死记所有数字。</li>
+            <li>课件或举例：远期碳信用、债务换气候/自然、巨灾债券、绿色 ABS 等，以你的 PDF 表述为准。</li>
+            <li>对应课件：<code>第九周InnovationSF.pdf</code>。</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="glossary" class="kb-block" data-keywords="glossary terms ETS ICP CBAM IRA blended finance first loss capital stack IFRS S1 S2 greenwash MDB">
+      <h2>4. Quick glossary <span class="zh-inline">· 术语表</span></h2>
+      <table>
+        <tbody>
+          <tr><td><strong>ETS</strong></td><td>Emissions trading — often cap-and-trade; prices come from the market within a cap.</td></tr>
+          <tr><td><strong>Carbon tax</strong></td><td>Government sets a price per tonne; simpler to forecast than an ETS price.</td></tr>
+          <tr><td><strong>ICP</strong></td><td>Internal carbon price — firms use a shadow price for planning before regulation bites.</td></tr>
+          <tr><td><strong>CBAM</strong></td><td>Carbon Border Adjustment Mechanism — charges imports for embedded emissions.</td></tr>
+          <tr><td><strong>IRA</strong></td><td>US Inflation Reduction Act — large climate spending mainly via tax credits.</td></tr>
+          <tr><td><strong>Blended finance</strong></td><td>Mix of public/philanthropic and private money to improve project risk–return.</td></tr>
+          <tr><td><strong>First-loss / capital stack</strong></td><td>Who loses money first; layers of grant, equity, debt.</td></tr>
+          <tr><td><strong>IFRS S1 / S2</strong></td><td>Global baseline direction for sustainability and climate-related disclosures.</td></tr>
+          <tr><td><strong>Greenwash</strong></td><td>Misleading green claims; disclosure rules try to limit it.</td></tr>
+        </tbody>
+      </table>
+      <div class="zh-block">
+        <table>
+          <tbody>
+            <tr><td><strong>ETS</strong></td><td>排放交易，多为总量交易；价格在配额总量下由市场形成。</td></tr>
+            <tr><td><strong>Carbon tax</strong></td><td>政府定每吨价格；价格可预期性常优于 ETS 现货波动。</td></tr>
+            <tr><td><strong>ICP</strong></td><td>内部碳价——监管落地前用于规划的影子价格。</td></tr>
+            <tr><td><strong>CBAM</strong></td><td>碳边境调节机制——对进口隐含排放计价。</td></tr>
+            <tr><td><strong>IRA</strong></td><td>美国《通胀削减法案》——气候支出大量通过税收抵免实现。</td></tr>
+            <tr><td><strong>Blended finance</strong></td><td>公共/慈善与私人资金组合，改善项目风险—收益。</td></tr>
+            <tr><td><strong>First-loss / capital stack</strong></td><td>谁先承担损失；赠款、股、债等分层。</td></tr>
+            <tr><td><strong>IFRS S1 / S2</strong></td><td>可持续与气候相关信息披露的全球基准方向。</td></tr>
+            <tr><td><strong>Greenwash</strong></td><td>误导性绿色宣传；披露规则旨在抑制。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mock" class="kb-block" data-keywords="MCQ practice quiz exam revision answers CBAM IRA ETS blended MDB disclosure">
+      <h2>5. Short practice questions (concepts) <span class="zh-inline">· 自测题</span></h2>
+      <p class="tip">Self-check only; the real quiz may differ. Open each block for a suggested answer.</p>
+      <p class="zh-block tip">仅供自测；真题可能不同。点开折叠块查看英文要点；中文对照打开后可读中文摘要（若某题无单独中文，以英文答案为准）。</p>
+
+      <details>
+        <summary>Questions 1–5 · Framework</summary>
+        <div class="mcq"><div class="q">Where does the EU CBAM mainly fit: Stick, Carrot, or Bridge?</div>
+          <div class="ans"><strong>Stick.</strong> It raises the cost of carbon-intensive imports — a regulatory / price tool.</div>
+          <div class="zh-block ans"><strong>Stick。</strong>提高进口高碳产品成本，属监管/价格型工具。</div></div>
+        <div class="mcq"><div class="q">Why might “using rules to steer private capital” beat “only spending more public money”?</div>
+          <div class="ans">Public budgets are tight; private capital is huge. Regulation can change <strong>relative prices and risks</strong> across the whole market.</div>
+          <div class="zh-block ans">公共预算紧、私人资本体量大；规制可改变全市场的<strong>相对价格与风险</strong>。</div></div>
+        <div class="mcq"><div class="q">Name one driver of the growing SDG financing gap mentioned in class.</div>
+          <div class="ans"><strong>Climate</strong> and the energy transition need large investment (see SDG reports cited in slides).</div>
+          <div class="zh-block ans"><strong>气候</strong>与能源转型带来巨额投资需求（见课件引用的 SDG 报告）。</div></div>
+        <div class="mcq"><div class="q">Why might private investors skip some SDG projects?</div>
+          <div class="ans">Externalities, public-good nature, low commercial return, or projects that are not <strong>bankable</strong>.</div>
+          <div class="zh-block ans">外部性、公共品属性、商业回报不足或项目<strong>不够可融资</strong>。</div></div>
+        <div class="mcq"><div class="q">Quiz format (as stated on slides)?</div>
+          <div class="ans">Canvas, <strong>closed book</strong>, <strong>no internet</strong>, <strong>MCQ</strong>, <strong>one hour</strong>, <strong>Lectures 1–9</strong>.</div>
+          <div class="zh-block ans">Canvas，<strong>闭卷</strong>、<strong>禁网</strong>、<strong>选择题</strong>、<strong>1 小时</strong>、<strong>第 1–9 讲</strong>。</div></div>
+      </details>
+
+      <details>
+        <summary>Questions 6–10 · Climate &amp; CBAM</summary>
+        <div class="mcq"><div class="q">ETS vs carbon tax — one clear difference?</div>
+          <div class="ans">ETS price is usually <strong>market-driven</strong> under a cap; carbon tax is <strong>administratively fixed</strong>.</div>
+          <div class="zh-block ans">ETS 价格多在总量上限下由<strong>市场</strong>形成；碳税由行政<strong>固定</strong>单价。</div></div>
+        <div class="mcq"><div class="q">Why use an internal carbon price (ICP)?</div>
+          <div class="ans">To prepare for <strong>future regulation</strong> and to improve capital allocation today.</div>
+          <div class="zh-block ans">为<strong>未来监管</strong>做准备并改善当下资本配置。</div></div>
+        <div class="mcq"><div class="q">What does CBAM ask exporters to the EU to worry about?</div>
+          <div class="ans"><strong>Embedded emissions</strong> in goods and the extra cost or compliance to align with EU carbon pricing.</div>
+          <div class="zh-block ans">商品<strong>隐含排放</strong>及与欧盟碳价衔接的额外成本或合规。</div></div>
+        <div class="mcq"><div class="q">Two channels through which climate policy attracts sustainable finance?</div>
+          <div class="ans"><strong>Financial channel</strong> (flows and cost of capital) and <strong>impact channel</strong> (real mitigation/adaptation).</div>
+          <div class="zh-block ans"><strong>金融渠道</strong>（资金与融资成本）与<strong>影响渠道</strong>（实际减缓/适应）。</div></div>
+      </details>
+
+      <details>
+        <summary>Questions 11–15 · Disclosure, IRA, blended finance, MDB</summary>
+        <div class="mcq"><div class="q">How does mandatory disclosure fight greenwash?</div>
+          <div class="ans">It asks for <strong>comparable, assured</strong> information so false or vague claims are easier to challenge.</div>
+          <div class="zh-block ans">要求<strong>可比、可鉴证</strong>的信息，使虚假或模糊主张更易被质疑。</div></div>
+        <div class="mcq"><div class="q">Main channel through which the IRA supports firms?</div>
+          <div class="ans"><strong>Tax credits</strong> (plus mechanisms like direct pay for eligible entities).</div>
+          <div class="zh-block ans"><strong>税收抵免</strong>（及符合条件实体的 direct pay 等）。</div></div>
+        <div class="mcq"><div class="q">Core idea of blended finance?</div>
+          <div class="ans">Use public or philanthropic money to take <strong>more risk first</strong>, so private investors join.</div>
+          <div class="zh-block ans">用公共或慈善资金<strong>先承担更多风险</strong>，吸引私人投资者进入。</div></div>
+        <div class="mcq"><div class="q">Role of MDB guarantees in emerging markets?</div>
+          <div class="ans"><strong>Credit enhancement</strong> — lower borrowing cost and crowd in private finance.</div>
+          <div class="zh-block ans"><strong>信用增信</strong>——降低借款成本并撬动私人融资。</div></div>
+      </details>
+    </section>
+
+    <section id="strategy" class="kb-block" data-keywords="exam strategy tips time MCQ closed book eliminate wrong answers definition">
+      <h2>6. Practical tips for the closed-book MCQ <span class="zh-inline">· 应试技巧</span></h2>
+      <div class="card">
+        <ol>
+          <li><strong>Label the tool first:</strong> Is the question really about a Stick, a Carrot, or a Bridge?</li>
+          <li><strong>Know your definitions:</strong> ETS vs tax, CBAM vs domestic carbon price, tax credit vs cash grant, mandatory disclosure vs voluntary pledge.</li>
+          <li><strong>Watch extreme options:</strong> “Government funds everything” or “private sector never invests in SDGs” usually contradict the course’s balanced story.</li>
+          <li><strong>Numbers:</strong> Remember <strong>directions and mechanisms</strong> (e.g. IRA uses credits) rather than memorising every figure.</li>
+          <li><strong>Time:</strong> One hour — answer easy items first, flag harder ones and return at the end.</li>
+        </ol>
+        <div class="zh-block">
+          <ol>
+            <li><strong>先归类工具：</strong>题目是否在考 Stick / Carrot / Bridge？</li>
+            <li><strong>定义要准：</strong>ETS 与碳税、CBAM 与国内碳价、税收抵免与现金补贴、强制披露与自愿承诺。</li>
+            <li><strong>警惕绝对化选项：</strong>「政府全包」或「私人从不投 SDG」多与课程平衡叙事不符。</li>
+            <li><strong>数字：</strong>记<strong>方向与机制</strong>（如 IRA 以抵免为主），不必死记每个数据。</li>
+            <li><strong>时间：</strong>1 小时 —— 先易后难，难题标记后回做。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open locally: <code>6505_Final_Review_Knowledge_Base.html</code> · Slides course code: <strong>PIA 6065</strong> (also referenced as 6505).<br />
+    Print: browser Print → Save as PDF.
+    <div class="zh-block" style="margin-top:0.75rem;text-align:center;border-left:none">
+      本地打开上述 HTML · 课程编号以课件为准（PIA 6065 / 6505）。打印：浏览器打印 → 另存为 PDF。
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var input = document.getElementById("q");
+  var hitCount = document.getElementById("hitCount");
+  var noResults = document.getElementById("noResults");
+  var blocks = document.querySelectorAll(".kb-block");
+  var btnZh = document.getElementById("btnZh");
+
+  if (btnZh) {
+    btnZh.onclick = function () {
+      document.body.classList.toggle("zh-on");
+      var on = document.body.classList.contains("zh-on");
+      btnZh.classList.toggle("on", on);
+      btnZh.textContent = on ? "隐藏中文" : "中文对照";
+    };
+  }
+
+  function norm(s) {
+    return (s || "").toLowerCase();
+  }
+
+  function run() {
+    var q = norm(input.value).trim();
+    var n = 0;
+    var total = blocks.length;
+
+    blocks.forEach(function (el) {
+      var kw = norm(el.getAttribute("data-keywords") || "");
+      var text = norm(el.textContent);
+      var match = !q || kw.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      el.classList.toggle("hidden", !match);
+      if (match) n++;
+    });
+
+    if (hitCount) {
+      hitCount.textContent = q
+        ? "Showing " + n + " / " + total + " sections"
+        : "All " + total + " sections visible — type to filter";
+    }
+    if (noResults) {
+      noResults.classList.toggle("show", q && n === 0);
+    }
+
+    var weeksH = document.querySelector("#weeks h2");
+    if (weeksH) {
+      var anyWeek = document.querySelector("#weeks .kb-block:not(.hidden)");
+      weeksH.style.display = !q || anyWeek ? "" : "none";
+    }
+  }
+
+  input.addEventListener("input", run);
+  input.addEventListener("search", run);
+  run();
+})();
+  </script>
+</body>
+</html>
